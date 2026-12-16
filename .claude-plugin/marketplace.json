@@ -11,7 +11,7 @@
       "name": "literature-matrix",
       "version": "0.1.0",
       "source": "./",
-      "description": "文献矩阵法 Claude 技能。单篇文献按 7 个维度输出 Markdown 文献矩阵表；多篇文献生成带核心图表截图的文献矩阵 Excel 表与截图 zip。",
+      "description": "文献矩阵法 Agent 技能。单篇文献按 7 个维度输出 Markdown 文献矩阵表；多篇文献生成带核心图表截图的文献矩阵 Excel 表与截图 zip。",
       "author": {
         "name": "XiaoHG"
       },

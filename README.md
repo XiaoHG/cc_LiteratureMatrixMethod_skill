@@ -1,6 +1,8 @@
 # cc_LiteratureMatrixMethod_skill
 
-文献矩阵法 Claude 技能：用文献矩阵的方式精读文献，并在需要时生成带核心图表截图的文献矩阵 Excel 表。
+文献矩阵法 Agent 技能：用文献矩阵的方式精读文献，并在需要时生成带核心图表截图的文献矩阵 Excel 表。
+
+本仓库采用通用的技能目录约定（`skills/<技能名>/SKILL.md` + 参考文档 + 脚本），不绑定任何特定 Agent，可复制或链接到支持 `SKILL.md` 技能机制的各类 Agent 中使用。
 
 ## 两种能力
 
@@ -12,25 +14,36 @@
 - 模式 A 的 7 个维度：基本信息｜研究问题/目标｜理论框架/核心概念｜研究方法与样本数据｜核心发现/结论｜研究局限与不足｜与本课题的关联。单元格控制在 30~80 字，原文未提及填写“原文未明确提及”，第 5、6 列标注原文依据位置。
 - 模式 B 的 5 个步骤：提取矩阵字段 → 挑选核心图表 → 用 PyMuPDF 裁剪图表（200 dpi）→ 用 openpyxl 生成 Excel（截图嵌入单元格，宽约 300 像素，自动行高）→ 交付 Excel 与截图 zip、逐张展示缩略图并列出失败项。
 
-## 安装
+## 安装与加载
+
+技能目录位于 `skills/literature-matrix/`，入口文件是 `SKILL.md`。将整个目录复制或软链接到所用 Agent 的技能目录即可，例如：
+
+```bash
+ln -s /path/to/cc_LiteratureMatrixMethod_skill/skills/literature-matrix <Agent 技能目录>/literature-matrix
+```
+
+- 支持 `SKILL.md` 技能规范的 Agent 可直接加载该目录；
+- 也可以让 Agent 直接读取 `skills/literature-matrix/SKILL.md` 并按其中的指令执行；
+- 不同 Agent 的技能目录位置、加载与刷新方式以其官方文档为准；加载后新开一个会话或刷新技能即可生效。
+
+<details>
+<summary>Claude Code 插件方式（可选兼容）</summary>
+
+仓库附带 `.claude-plugin/marketplace.json`，在 Claude Code 中也可以通过插件市场安装：
 
 ```bash
 /plugin install literature-matrix --marketplace XiaoHG/cc_LiteratureMatrixMethod_skill
 ```
 
-如果 `/plugin` 不可用（VSCode 扩展、SDK 等环境），使用等价的 CLI 命令：
+如果 `/plugin` 不可用，使用等价的 CLI 命令：
 
 ```bash
 claude plugin install literature-matrix --marketplace XiaoHG/cc_LiteratureMatrixMethod_skill -y
 ```
 
-或者把技能目录链接到用户技能目录：
+其他 Agent 无需此步骤，直接使用 `skills/literature-matrix/` 目录即可。
 
-```bash
-ln -s /path/to/cc_LiteratureMatrixMethod_skill/skills/literature-matrix ~/.claude/skills/literature-matrix
-```
-
-安装后新开一个会话，技能即可加载。
+</details>
 
 ## 使用说明
 
@@ -75,7 +88,7 @@ python3 -m pip install pymupdf openpyxl pillow
 ```text
 cc_LiteratureMatrixMethod_skill/
 ├── .claude-plugin/
-│   └── marketplace.json
+│   └── marketplace.json                          # 可选：Claude Code 插件市场配置
 ├── README.md
 └── skills/
     └── literature-matrix/
